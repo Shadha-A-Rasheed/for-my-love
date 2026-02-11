@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@700&family=Bangers&display=swap');
+
+/* Valentine-themed styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #ffd6e8; /* soft pink */
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.valentine-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 3D Envelope */
+.envelope-container {
+  position: absolute;
+  z-index: 6;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0px;
+  top:48%;
+  perspective: 1200px;
+  transition: transform 280ms ease;
+}
+
+.envelope-container:hover {
+  transform: translateY(-4px);
+}
+
+.envelope {
+  position: relative;
+  width: 300px;
+  max-width: 90vw;
+  height: 220px;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.envelope-body {
+  position: absolute;
+  width: 300px;
+  height: 180px;
+  background: #da85a8;
+  border: 2.5px solid #da85a8;
+  border-radius: 8px 8px 8px 8px;
+  box-shadow: 0 18px 45px rgba(204, 193, 193, 0.18), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 2px rgba(0,0,0,0.04);
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.envelope-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.envelope-body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Envelope flap (triangle) */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 110px solid #974467;
+  border-radius: 8px 8px 8px 8px;
+  transform-style: preserve-3d;
+  transform: rotateX(0deg);
+  transform-origin: top center;
+  transition: transform 650ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  filter: drop-shadow(0 6px 14px rgba(255, 77, 139, 0.22));
+  z-index: 3;
+}
+
+
+
+
+.envelope-container.opening .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* heart seal on flap */
+.flap-seal {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  padding: 0;
+  overflow: visible;
+  transition: transform 160ms ease;
+}
+
+.seal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.flap-seal:active { transform: translate(-50%, -50%) scale(0.96); }
+
+@keyframes sealFly {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  40% { transform: translate(-50%, -140%) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -260%) scale(0.6); opacity: 0; }
+}
+
+.flap-seal.animate {
+  animation: sealFly 800ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+
+.envelope-label {
+  font-size: 2.4rem;
+  color: #b30059;
+  font-weight: 700;
+  font-family: 'Dancing Script', cursive;
+  letter-spacing: 0.3px;
+  transition: opacity 300ms ease;
+}
+
+.envelope-container.opening .envelope-label {
+  opacity: 0.5;
+}
+
+.envelope-container.fading {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 600ms ease, transform 600ms ease;
+  pointer-events: none;
+}
+
+/* Paper sliding out */
+.paper {
+  position: absolute;
+  width: 100%;
+  max-width: 640px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,248,250,0.95));
+  border-radius: 8px;
+  padding: 1.5rem 1.5rem;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.16);
+  perspective: 1200px;
+  pointer-events: none;
+  transform: translateY(40px) rotateX(15deg) scale(0.92);
+  opacity: 0;
+  transition: transform 700ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 700ms ease;
+}
+
+.paper.slide-out {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg) scale(1);
+  pointer-events: auto;
+}
+
+.paper-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.heart {
+  position: absolute;
+  font-size: 28px;
+  color: #ff4d8b;
+  opacity: 0.9;
+  transform: translateY(0) scale(1);
+  animation: floatUp 7s linear infinite;
+}
+
+.heart.h1  { left: 5%;  top: 80%; animation-duration: 6s;   font-size: 26px; }
+.heart.h2  { left: 15%; top: 85%; animation-duration: 8s;   font-size: 34px; }
+.heart.h3  { left: 28%; top: 90%; animation-duration: 7s;   font-size: 30px; }
+.heart.h4  { left: 40%; top: 82%; animation-duration: 9s;   font-size: 22px; }
+.heart.h5  { left: 55%; top: 88%; animation-duration: 6.5s; font-size: 28px; }
+.heart.h6  { left: 65%; top: 84%; animation-duration: 7.5s; font-size: 24px; }
+.heart.h7  { left: 78%; top: 90%; animation-duration: 5.5s; font-size: 32px; }
+.heart.h8  { left: 90%; top: 86%; animation-duration: 8.5s; font-size: 20px; }
+.heart.h9  { left: 35%; top: 95%; animation-duration: 6.8s; font-size: 18px; }
+.heart.h10 { left: 70%; top: 78%; animation-duration: 7.2s; font-size: 26px; }
+.heart.h11 { left: 20%; top: 92%; animation-duration: 9.5s; font-size: 22px; }
+.heart.h12 { left: 48%; top: 83%; animation-duration: 5.8s; font-size: 20px; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.9); opacity: 0.95; }
+  50% { transform: translateY(-30vh) scale(1.05); opacity: 0.9; }
+  100% { transform: translateY(-80vh) scale(0.9); opacity: 0; }
+}
+
+.center-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,245,250,0.9));
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  text-align: center;
+  width: 100%;
+  max-width: 640px;
+}
+
+.question {
+  font-size: 2.4rem;
+  color: #b30059;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  font-family: 'Dancing Script', cursive;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+  position: relative;
+  height: 88px; /* area where No button can run */
+  align-items: center;
+}
+
+.btn {
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:focus { outline: 3px solid rgba(179,0,89,0.18); }
+
+.btn.yes {
+  background: linear-gradient(90deg,#ff7ab6,#ff4d8b);
+  color: white;
+  box-shadow: 0 8px 18px rgba(255,77,139,0.25);
+}
+
+/* Grow state for Yes button when No is hovered */
+.btn.yes {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.btn.yes.grow {
+  transform: scale(1.45) !important;
+  box-shadow: 0 20px 40px rgba(255,77,139,0.34) !important;
+  z-index: 5;
+}
+
+.btn.no {
+  background: transparent;
+  color: #b30059;
+  border: 2px solid rgba(179,0,89,0.14);
+  transition: all 220ms ease;
+}
+
+.btn.yes:hover { transform: translateY(-3px) scale(1.02); }
+.btn.no:hover { transform: translateY(-3px); background: rgba(179,0,89,0.04); }
+
+@media (max-width: 480px) {
+  .question { font-size: 1.2rem;}
+  .btn { padding: 0.7rem 1.2rem; font-size: 0.95rem; }
+}
+
+/* small decorative confetti hearts for extra feel */
+.hearts::before,
+.hearts::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle at 10% 20%, rgba(255,77,139,0.06) 0 2px, transparent 3px), radial-gradient(circle at 30% 80%, rgba(255,125,182,0.05) 0 2px, transparent 3px);
+  pointer-events: none;
+}
+
+/* Click animation */
+@keyframes clickPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+.btn:active,
+.btn.clicked {
+  animation: clickPop 160ms ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12) inset;
+}
+
+/* Heart burst from envelope */
+.heart-burst {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.burst-heart {
+  position: absolute;
+  opacity: 0;
+  animation: burstOut var(--dur, 1.2s) ease-out forwards;
+  animation-delay: var(--delay, 0ms);
+  filter: drop-shadow(0 2px 4px rgba(255, 50, 100, 0.3));
+}
+
+@keyframes burstOut {
+  0% { transform: translate(0, 0) scale(0.2) rotate(0deg); opacity: 1; }
+  30% { opacity: 1; }
+  70% { opacity: 0.8; }
+  100% { transform: translate(var(--bx), var(--by)) scale(var(--sc, 1)) rotate(var(--rot, 0deg)); opacity: 0; }
+}
+
+/* Big hero hearts - front and center */
+.burst-heart.b0  { --delay: 0ms;   --dur: 1.4s; --bx: -40px;  --by: -280px; --sc: 1.3; --rot: -15deg; font-size: 72px; }
+.burst-heart.b1  { --delay: 50ms;  --dur: 1.3s; --bx: 60px;   --by: -310px; --sc: 1.2; --rot: 12deg;  font-size: 66px; }
+.burst-heart.b2  { --delay: 30ms;  --dur: 1.5s; --bx: -100px; --by: -340px; --sc: 1.1; --rot: -20deg; font-size: 60px; }
+.burst-heart.b3  { --delay: 80ms;  --dur: 1.2s; --bx: 110px;  --by: -260px; --sc: 1.3; --rot: 18deg;  font-size: 56px; }
+
+/* Medium hearts - spreading wider */
+.burst-heart.b4  { --delay: 60ms;  --dur: 1.3s; --bx: -180px; --by: -220px; --sc: 1;   --rot: -25deg; font-size: 50px; }
+.burst-heart.b5  { --delay: 100ms; --dur: 1.4s; --bx: 200px;  --by: -240px; --sc: 1;   --rot: 22deg;  font-size: 52px; }
+.burst-heart.b6  { --delay: 40ms;  --dur: 1.2s; --bx: -10px;  --by: -400px; --sc: 1;   --rot: -8deg;  font-size: 46px; }
+.burst-heart.b7  { --delay: 120ms; --dur: 1.5s; --bx: 150px;  --by: -370px; --sc: 0.9; --rot: 30deg;  font-size: 44px; }
+.burst-heart.b8  { --delay: 70ms;  --dur: 1.3s; --bx: -250px; --by: -180px; --sc: 1;   --rot: -30deg; font-size: 42px; }
+.burst-heart.b9  { --delay: 110ms; --dur: 1.2s; --bx: 260px;  --by: -170px; --sc: 1;   --rot: 25deg;  font-size: 44px; }
+
+/* Smaller hearts - outer edges */
+.burst-heart.b10 { --delay: 90ms;  --dur: 1.4s; --bx: -150px; --by: -380px; --sc: 0.8; --rot: -35deg; font-size: 36px; }
+.burst-heart.b11 { --delay: 130ms; --dur: 1.3s; --bx: 90px;   --by: -430px; --sc: 0.7; --rot: 15deg;  font-size: 34px; }
+.burst-heart.b12 { --delay: 150ms; --dur: 1.5s; --bx: -300px; --by: -130px; --sc: 0.8; --rot: -40deg; font-size: 32px; }
+.burst-heart.b13 { --delay: 60ms;  --dur: 1.2s; --bx: 310px;  --by: -140px; --sc: 0.8; --rot: 35deg;  font-size: 34px; }
+.burst-heart.b14 { --delay: 140ms; --dur: 1.6s; --bx: -80px;  --by: -460px; --sc: 0.6; --rot: -10deg; font-size: 28px; }
+.burst-heart.b15 { --delay: 100ms; --dur: 1.3s; --bx: 220px;  --by: -320px; --sc: 0.9; --rot: 28deg;  font-size: 38px; }
+
+/* Smaller accent hearts */
+.burst-heart.b16 { --delay: 160ms; --dur: 1.4s; --bx: -220px; --by: -310px; --sc: 0.6; --rot: -45deg; font-size: 26px; }
+.burst-heart.b17 { --delay: 80ms;  --dur: 1.5s; --bx: 40px;   --by: -490px; --sc: 0.5; --rot: 20deg;  font-size: 24px; }
+.burst-heart.b18 { --delay: 170ms; --dur: 1.3s; --bx: -330px; --by: -210px; --sc: 0.6; --rot: -50deg; font-size: 26px; }
+.burst-heart.b19 { --delay: 140ms; --dur: 1.6s; --bx: 340px;  --by: -200px; --sc: 0.6; --rot: 45deg;  font-size: 28px; }
+
+/* Yes overlay */
+.yes-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(255, 214, 232, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 500ms ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.yes-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: popIn 600ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.bouquet-img {
+  width: 280px;
+  max-width: 80vw;
+  height: auto;
+  filter: drop-shadow(0 10px 30px rgba(255, 77, 139, 0.3));
+}
+
+.yes-message {
+  font-family: 'Comic Neue', 'Comic Sans MS', 'Comic Sans', cursive;
+  font-size: 2.6rem;
+  color: #b30059;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 2px;
+}
+
